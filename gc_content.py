@@ -37,8 +37,11 @@ def main():
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
+    gc_contents = []
     for name, seq in read_fasta(sys.argv[1]):
-        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%, len = {len(seq)}")
+        gc_content_curr = gc_content(seq)
+        gc_contents.append(gc_content_curr)
+        print(f"{name}\tGC = {100 * gc_content_curr:.1f}%, \tAT = {100 * (1 - gc_content_curr):.1f}%,  \tlen = {len(seq)}")
 
 
 if __name__ == "__main__":
