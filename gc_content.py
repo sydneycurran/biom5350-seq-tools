@@ -42,6 +42,8 @@ def main():
         gc_content_curr = gc_content(seq)
         gc_contents.append(gc_content_curr)
         print(f"{name}\tGC = {100 * gc_content_curr:.1f}%, \tAT = {100 * (1 - gc_content_curr):.1f}%,  \tlen = {len(seq)}")
+    gc_avg = sum(gc_contents) / len(gc_contents)
+    print(f"GC avg: {100 * gc_avg:.1f}%")
 
 
 if __name__ == "__main__":
